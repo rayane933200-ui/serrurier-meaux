@@ -107,6 +107,30 @@ export interface Zone {
    * sans confirmation explicite de Rayane.
    */
   work?: ZoneWork;
+  /**
+   * Connaissance de terrain de la zone — À COMPLÉTER PAR RAYANE, zone par zone.
+   *
+   * C'est le seul levier qui fasse vraiment baisser la ressemblance entre les
+   * vingt pages (57 % en moyenne le 14 décembre 2026, `scripts/check-duplicate.mjs`) :
+   * aucune source publique ne dit quelles rues on dessert le plus, quel type de
+   * porte on y rencontre, ni combien de temps on met pour y arriver. Rien n'est
+   * donc pré-rempli. Chaque champ absent ne s'affiche pas.
+   *
+   * `accesMinutes` est un délai d'accès habituel constaté, pas une promesse :
+   * il ne doit jamais contredire `site.responseTime` sans l'accord de Rayane.
+   */
+  terrain?: ZoneTerrain;
+}
+
+export interface ZoneTerrain {
+  /** Rues ou résidences où l'on intervient souvent. */
+  rues?: string[];
+  /** Repères qui aident à se situer (gare, place, établissement). */
+  reperes?: string[];
+  /** Bâti rencontré, en une ou deux phrases écrites par Rayane. */
+  logement?: string;
+  /** Délai d'accès habituel depuis la base, en minutes. */
+  accesMinutes?: number;
 }
 
 export interface ZoneWork {

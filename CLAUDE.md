@@ -390,6 +390,14 @@ constatée, mais le risque est réel et il ne se règle pas par la rédaction :
   habitent, la commune de chaque photo de chantier. Tant qu'il ne les a pas fournis, la décision
   qui reste ouverte est de **garder vingt pages ou d'en regrouper** — elle lui appartient.
 
+Relevé du 14 décembre 2026, hors connexion sur le build (`node scripts/check-duplicate.mjs`,
+5-grammes, indice de Jaccard par paire, seuil 40 %) : **57,2 %** de ressemblance moyenne, puis
+**46,3 %** après l'ajout de deux « Guides utiles » par zone (articles pris à tour de rôle).
+173 paires sur 190 restent au-dessus de 40 %. La baisse vient de titres d'articles différents
+d'une page à l'autre, pas d'un savoir local : elle améliore le maillage, elle ne fait pas des
+pages plus locales. Le champ `Zone.terrain` (rues, repères, bâti, délai d'accès) attend les
+faits de Rayane ; il ne s'affiche que renseigné. Ne rien y pré-remplir.
+
 ### Tarifs publiés — attention, ils sont opposables
 
 La grille vit dans `site.pricing` et `services[].price` (src/data/). Elle a été établie en

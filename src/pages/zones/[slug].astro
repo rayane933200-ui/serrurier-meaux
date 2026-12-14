@@ -10,6 +10,8 @@ import VerifierUnSerrurier from '../../components/VerifierUnSerrurier.astro';
 import { zones, quartiers, communes, communesProches } from '../../data/zones';
 import { services } from '../../data/services';
 import { site } from '../../data/site';
+import { articles } from '../../data/articles';
+import RelatedArticles from '../../components/RelatedArticles.astro';
 
 export function getStaticPaths() {
   return zones.map((zone) => ({
@@ -25,6 +27,13 @@ const nearby = zones.filter((item) => item.slug !== zone.slug && item.type === z
 // Communes : les plus proches de CETTE commune, par distance réelle. La liste
 // diffère donc d'une page à l'autre, et elle est vraie — voir `Zone.centre`.
 const proches = communesProches(zone);
+
+// Deux guides du blog par zone, pris à tour de rôle dans la liste des articles :
+// chaque article reçoit ainsi des liens depuis une ou deux zones, au lieu que
+// les vingt pages pointent toutes vers les deux mêmes. Le choix est éditorial,
+// pas géographique — aucun article ne parle d'une commune en particulier.
+const rang = zones.findIndex((item) => item.slug === zone.slug);
+const guides = [0, 1].map((k) => articles[(rang * 2 + k) % articles.length].slug);
 // « d’Isles-lès-Villenoy », pas « de Isles-lès-Villenoy ».
 const deLaZone = /^[aeiouyhàâéèêîôû]/i.test(zone.name) ? `d’${zone.name}` : `de ${zone.name}`;
 const km = (valeur: number) =>
@@ -148,6 +157,24 @@ const jsonLd = [
     </section>
   )}
 
+  {zone.terrain && (
+    <section class="section">
+      <div class="container">
+        <h2>{zone.name}, sur le terrain</h2>
+        {zone.terrain.logement && <p>{zone.terrain.logement}</p>}
+        {zone.terrain.rues && zone.terrain.rues.length > 0 && (
+          <p>Rues où nous intervenons souvent : {zone.terrain.rues.join(', ')}.</p>
+        )}
+        {zone.terrain.reperes && zone.terrain.reperes.length > 0 && (
+          <p>Repères : {zone.terrain.reperes.join(', ')}.</p>
+        )}
+        {zone.terrain.accesMinutes && (
+          <p>Délai d’accès habituel : environ {zone.terrain.accesMinutes} minutes, selon l’heure et la circulation.</p>
+        )}
+      </div>
+    </section>
+  )}
+
   {zone.areas && zone.areas.length > 0 && (
     <section class="section">
       <div class="container">
@@ -222,6 +249,8 @@ const jsonLd = [
   )}
 
   <VerifierUnSerrurier />
+
+  <RelatedArticles slugs={guides} title="Guides utiles" />
 
   <Faq items={localFaq} title={`Questions fréquentes à ${zone.name}`} />
 
