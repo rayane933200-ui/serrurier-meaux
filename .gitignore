@@ -28,3 +28,8 @@ empreintes-indexnow.json
 # scripts temporaires de maintenance
 .tmp-*
 .audit-tmp/
+
+# Sorties de scripts/disavow.mjs : propres à un export, jamais publiées
+disavow.txt
+disavow-recap.txt
+*.csv
