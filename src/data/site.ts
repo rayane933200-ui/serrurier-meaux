@@ -3,7 +3,17 @@
 // ne rien y inventer (voir CLAUDE.md).
 
 export const site = {
-  name: 'Serrurier',
+  /**
+   * Nom commercial affiché partout : en-tête, pied de page, titres, données
+   * structurées. Choisi par Rayane le 14 décembre 2026, à la place du générique
+   * « Serrurier » qui ne distinguait le site d'aucun concurrent.
+   *
+   * C'est aussi le nom de la fiche de Lyon : il doit rester identique, au
+   * caractère près, sur le site, Google Business Profile, PagesJaunes et Bing
+   * Places, sans quoi les moteurs ne rapprochent plus le site de ses fiches.
+   * Le registre SIRENE ne porte pas cette enseigne (voir legal.tradeName).
+   */
+  name: 'REXPRESS Serrurerie',
   tagline: 'Sécurité · Rapidité · Confiance',
 
   // Coordonnées (déjà en place sur le site)

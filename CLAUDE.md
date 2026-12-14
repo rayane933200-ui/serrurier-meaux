@@ -51,8 +51,14 @@ L'adresse du siège figure néanmoins uniquement dans les mentions légales (obl
 volontairement **pas** dans les données structurées, l'activité étant une activité de déplacement
 (*service area business*).
 
-De même, l'enseigne SIRENE est **Rexpress**, mais le nom affiché sur le site est **Serrurier**
-(choix de l'utilisateur) ; Rexpress n'apparaît que dans les mentions légales.
+Le nom commercial affiché est **REXPRESS Serrurerie** depuis le 14 décembre 2026, au choix de
+Rayane, à la place du générique « Serrurier ». Il vit dans `site.name`, seule source : ne jamais
+l'écrire en dur dans une page. C'est le nom des fiches de Lyon ; il doit rester identique au
+caractère près sur le site, Google Business Profile, PagesJaunes et Bing Places. Le registre
+SIRENE ne porte pas cette enseigne (`legal.tradeName`, mentions légales uniquement).
+
+Le suffixe de titre « | REXPRESS Serrurerie à Meaux » coûte 29 caractères : `BaseLayout` ne
+l'ajoute que s'il tient sous 60, sinon il retombe sur « | REXPRESS Serrurerie », puis sur rien.
 
 ### Le registre SIRENE ne concorde plus avec le site — laissé en l'état sur décision de Rayane
 
@@ -687,7 +693,7 @@ Deux choses à savoir pour la suite :
 
 Réglé :
 
-- [x] Nom de l'activité — **Serrurier** (enseigne légale : Rexpress)
+- [x] Nom de l'activité — **REXPRESS Serrurerie** depuis le 14/12/2026 (enseigne légale : Rexpress)
 - [x] Nom de domaine — `serrurier-meaux.fr`, forme canonique sans `www`
 - [x] Zones — 6 quartiers de Meaux + 14 villes voisines, retenues sur la distance réelle
 - [x] Tarifs — mêmes montants qu'à Lyon, décision de Rayane du 26/10/2026

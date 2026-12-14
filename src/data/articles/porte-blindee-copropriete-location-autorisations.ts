@@ -25,7 +25,7 @@ const article: Article = {
   title: 'Porte blindée en copropriété ou en location : quelles autorisations demander',
   metaTitle: 'Porte blindée en copropriété : faut-il une autorisation ?',
   metaDescription:
-    'Copropriétaire, locataire ou propriétaire d’une maison : qui doit donner son accord avant la pose d’une porte blindée, comment le demander, et le risque sans.',
+    'Copropriétaire, locataire ou propriétaire d’une maison : qui doit donner son accord avant la pose d’une porte blindée, et comment le demander.',
   excerpt:
     'La porte vous appartient, mais le mur dans lequel elle est fixée et le palier sur lequel elle donne ne sont pas à vous seul. Avant de commander une porte blindée, trois accords peuvent être nécessaires. Voici lesquels, dans quel cas, et comment les obtenir sans perdre trois mois.',
   publishedOn: '2026-11-14',

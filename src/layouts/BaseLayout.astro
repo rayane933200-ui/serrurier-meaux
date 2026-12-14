@@ -7,6 +7,7 @@ import BingUetTag from '../components/BingUetTag.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { getImage } from 'astro:assets';
 import { site } from '../data/site';
+import { zones } from '../data/zones';
 import logoFull from '../assets/logo-full.png';
 import '../styles/global.css';
 
@@ -45,7 +46,15 @@ const {
   publishedTime,
   noindex = false,
 } = Astro.props;
-const pageTitle = suffix ? `${title} | ${site.name} à ${site.city}` : title;
+// Google tronque l'affichage vers 60 caractères. Le nom commercial fait 19
+// caractères : on ajoute le suffixe le plus complet qui tient dans cette limite,
+// et rien s'il ne tient pas, plutôt que de laisser couper le titre au milieu.
+const LIMITE_TITRE = 60;
+const pageTitle = !suffix
+  ? title
+  : [`${title} | ${site.name} à ${site.city}`, `${title} | ${site.name}`, title].find(
+      (candidat) => candidat.length <= LIMITE_TITRE,
+    ) ?? title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Fiche établissement : pas d'adresse postale publiée, l'activité est une
@@ -79,8 +88,16 @@ const localBusiness = {
   // Reprend le plancher publié sur /tarifs/, jamais une fourchette estimée :
   // ces montants sont opposables (voir CLAUDE.md).
   priceRange: `À partir de ${site.startingPrice}`,
+  // Les vingt zones qui ont une page, tirées de zones.ts : ajouter une commune
+  // là-bas l'ajoute ici. Les quartiers ne sont pas des villes, ils sont donc
+  // déclarés comme lieux de Meaux, et non comme City.
   areaServed: [
     { '@type': 'City', name: 'Meaux' },
+    ...zones.map((zone) =>
+      zone.type === 'commune'
+        ? { '@type': 'City', name: zone.name }
+        : { '@type': 'Place', name: `${zone.name}, Meaux` },
+    ),
     { '@type': 'AdministrativeArea', name: 'Seine-et-Marne' },
   ],
   openingHoursSpecification: [
