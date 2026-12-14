@@ -1,0 +1,41 @@
+---
+// Section « Avis clients » de l'accueil — volontairement vide d'avis.
+//
+// Le site de Meaux n'a encore aucun avis publié, et il n'en affichera aucun qui
+// ne soit vérifiable : pas d'avis recopié de Lyon, pas de note moyenne, pas de
+// balisage Review ni AggregateRating. Un faux avis est une pratique commerciale
+// trompeuse (art. L121-4 du Code de la consommation), et Google retire les
+// résultats enrichis — voire sanctionne — un balisage d'avis non visible ou
+// auto-attribué.
+//
+// Le bouton « Laisser un avis » n'apparaît que lorsque `site.reviewUrl` contient
+// le lien de la fiche Google Business Profile. Tant qu'il est vide, la section
+// dit simplement où en est le site.
+import { site } from '../data/site';
+---
+
+<section class="avis section" aria-labelledby="avis-titre">
+  <div class="container avis-inner">
+    <h2 id="avis-titre">Avis clients</h2>
+    <p>
+      Ce site est récent : nous n’avons pas encore d’avis publiés ici, et nous
+      préférons cette page vide à des témoignages invérifiables. Les avis de nos clients y paraîtront
+      tels qu'ils ont été écrits, bons ou moins bons.
+    </p>
+    {site.reviewUrl && (
+      <a class="btn btn-outline" href={site.reviewUrl} rel="noopener" target="_blank">
+        Laisser un avis sur notre fiche Google
+      </a>
+    )}
+  </div>
+</section>
+
+<style>
+  .avis-inner {
+    max-width: 46rem;
+  }
+
+  .avis-inner p {
+    color: var(--color-text-muted);
+  }
+</style>

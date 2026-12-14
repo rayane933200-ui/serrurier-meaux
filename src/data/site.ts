@@ -35,6 +35,12 @@ export const site = {
    */
   whatsappHref: 'https://wa.me/33652915053',
   email: 'Contact.avoscles@gmail.com',
+  /**
+   * Lien « laisser un avis » de la fiche Google Business Profile de Meaux.
+   * À COMPLÉTER quand la fiche existera : vide, le bouton de la section Avis
+   * clients ne s'affiche pas. Ne jamais y mettre le lien de la fiche de Lyon.
+   */
+  reviewUrl: '',
 
   // Couverture et disponibilité
   //

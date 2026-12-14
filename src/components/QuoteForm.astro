@@ -10,19 +10,27 @@ interface Props {
   /** Contexte ajouté à l'objet de l'email (ex : « Ouverture de porte », « Beauval ») */
   context?: string;
   class?: string;
+  /**
+   * Niveau du titre. 3 quand le formulaire est posé sous un h2 qui annonce déjà
+   * la section (accueil) : deux h2 identiques à la suite brouillent le plan de
+   * la page pour les moteurs comme pour les lecteurs d'écran.
+   */
+  headingLevel?: 2 | 3;
 }
 
 const {
   title = 'Demander un devis gratuit',
   context = '',
   class: className = '',
+  headingLevel = 2,
 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
 
 const CONTACT_EMAIL = site.email;
 ---
 
 <form id="quote-form" method="post" class={`quote-form ${className}`} aria-describedby="quote-form-note">
-  <h2>{title}</h2>
+  <Heading class="quote-form-title">{title}</Heading>
   <p id="quote-form-note" class="quote-form-note">
     Ce formulaire ouvre votre messagerie avec un email pré-rempli à envoyer à {CONTACT_EMAIL}.
     Pour une urgence, appelez directement le {site.phoneDisplay}.
@@ -113,7 +121,7 @@ const CONTACT_EMAIL = site.email;
     gap: var(--space-sm);
   }
 
-  .quote-form h2 {
+  .quote-form-title {
     margin-bottom: 0;
   }
 
